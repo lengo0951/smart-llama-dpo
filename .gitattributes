@@ -1,0 +1,2 @@
+data/cpt/*.jsonl filter=lfs diff=lfs merge=lfs -text
+data/cpt/*.jsonl !text !filter !merge !diff
