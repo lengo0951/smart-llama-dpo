@@ -48,14 +48,29 @@ Smart-LLaMA-DPO/
 
 This guide will help you quickly set up and run a simple demonstration of the Smart-LLaMA-DPO smart contract vulnerability detection system.
 
+
+### Clone Repository
+
+To properly clone this repository with the included LLaMA-Factory submodule, use the following command:
+
+```bash
+# Clone with submodules
+git clone --recurse-submodules https://gitlab.com/programmer-of-nansijie/smart-llama-dpo.git
+
+# If you've already cloned without submodules, run:
+git submodule update --init --recursive
+```
+
 ### Model Weights
 
-The pre-trained model weights for Smart-LLaMA-DPO can be downloaded from our Zenodo repository:
+The trained model weights for Smart-LLaMA-DPO can be downloaded from our Zenodo repository:
 - [Smart-LLaMA-DPO Model Weights](https://zenodo.org/records/15255329)
 
 Download the model weights and place them in the appropriate directory under `model/` before running the evaluation scripts.
 
 To reproduce results, modify key parameters: for the four main vulnerability types (reentrancy, integer_overflow_underflow, delegatecall, timestamp), use 'Smart-LLaMA-DPO/model/base_wo_mu' as the model_path; for machine-unauditable vulnerabilities, use 'Smart-LLaMA-DPO/model/base' as the model_path and set the appropriate data_path.
+
+**Note**: Since the models published here have been retrained using desensitized data to protect privacy and intellectual property (the original training data contained content from private GitHub repositories), some results may differ from those reported in the paper.
 
 ### System Requirements for Inference
 
@@ -172,13 +187,24 @@ python LLM_evaluate_reentrancy.py
 
 ## Training
 
-The latest version of LLaMA-Factory can be obtained from https://github.com/hiyouga/LLaMA-Factory
-First, ensure you have the latest version of LLaMA-Factory and install dependencies:
+### Clone Repository
+
+The latest version of LLaMA-Factory can be obtained from https://github.com/hiyouga/LLaMA-Factory 
+
+To properly clone this repository with the included LLaMA-Factory submodule, use the following command:
+
 ```bash
-cd training/
-git clone https://github.com/hiyouga/LLaMA-Factory.git
-cd LLaMA-Factory/
-pip install -r requirements.txt
+# Clone with submodules
+git clone --recurse-submodules https://gitlab.com/programmer-of-nansijie/smart-llama-dpo.git
+
+# If you've already cloned without submodules, run:
+git submodule update --init --recursive
+```
+
+### Training Environment Setting
+```bash
+cd training/LLaMA-Factory/
+pip install -e ".[torch,metrics]"
 ```
 
 ### System Requirements for Training
@@ -244,13 +270,11 @@ Follow the existing data formats:
 
 ### 2. Training Process
 
-The latest version of LLaMA-Factory can be obtained from https://github.com/hiyouga/LLaMA-Factory
-First, ensure you have the latest version of LLaMA-Factory and install dependencies:
+First, ensure you've cloned the repository with submodules as described in the Training section.
+
 ```bash
-cd training/
-git clone https://github.com/hiyouga/LLaMA-Factory.git
-cd LLaMA-Factory/
-pip install -r requirements.txt
+cd training/LLaMA-Factory/
+pip install -e ".[torch,metrics]"
 ```
 
 Follow the existing three-stage training process (CPT→SFT→DPO) using the LLaMA-Factory framework:
