@@ -1,7 +1,7 @@
-请输入TP (True Positive) 值: 568
-请输入FP (False Positive) 值: 56
-请输入TN (True Negative) 值: 272
-请输入FN (False Negative) 值: 0
+TP (True Positive): 568
+FP (False Positive): 56
+TN (True Negative): 272
+FN (False Negative): 0
 
 Accuracy: 0.9375
 Precision: 0.9103

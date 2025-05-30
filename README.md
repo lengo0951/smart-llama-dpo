@@ -60,6 +60,10 @@ All evaluation artifacts and supplementary materials (including evaluation scrip
 
 [Smart-LLaMA-DPO Artifacts](https://zenodo.org/records/15201991)
 
+> **Artifact badges:**  
+> - **Artifact Available**: All necessary materials are publicly accessible.  
+> - **Artifact Functional**: All main claims and results in the paper are supported by the provided artifact and can be reproduced following the documentation.
+
 ### Clone Repository
 
 To properly clone this repository with the included LLaMA-Factory submodule, use the following command:
