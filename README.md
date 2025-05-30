@@ -14,6 +14,10 @@ Smart-LLaMA-DPO/
 │   │   └── for_explanation             # Datasets for explanation evaluation
 │   └── sft/                            # Supervised Fine-Tuning (SFT) data
 ├── evaluation/                         # Evaluation scripts and results
+│   ├── artifacts/
+│   │   ├── ablation_study/             # Ablation study results
+│   │   ├── baseline/                   # Baseline model results
+│   │   └── final_results/              # Final evaluation results
 │   ├── eval_smart_contract/
 │   │   ├── delegatecall/               # Eval scripts for delegatecall
 │   │   ├── integer_overflow_underflow/ # Eval scripts for integer_overflow_underflow
@@ -28,6 +32,8 @@ Smart-LLaMA-DPO/
 │   │   ├── reentrancy/                 # Eval scripts for reentrancy
 │   │   └── timestamp/                  # Eval scripts for timestamp
 │   └── explain_evaluation/
+│       ├── baseline_artifacts/         # Baseline explanation results
+│       ├── smart_llama_artifacts/      # Smart-LLaMA explanation results
 │       ├── LLM_evaluate_delegatecall.py
 │       ├── LLM_evaluate_integer.py
 │       ├── LLM_evaluate_reentrancy.py
@@ -48,6 +54,11 @@ Smart-LLaMA-DPO/
 
 This guide will help you quickly set up and run a simple demonstration of the Smart-LLaMA-DPO smart contract vulnerability detection system.
 
+## Artifacts
+
+All evaluation artifacts and supplementary materials (including evaluation scripts, generated outputs, and documentation) for artifact evaluation are also available at Zenodo:
+
+[Smart-LLaMA-DPO Artifacts](https://zenodo.org/records/15201991)
 
 ### Clone Repository
 
